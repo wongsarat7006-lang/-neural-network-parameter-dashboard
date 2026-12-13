@@ -1,5 +1,8 @@
 # เว็บไซต์ Neural Network Parameter Optimization (Multiclass Classification)
 
+[![CI](https://github.com/wongsarat7006-lang/Activation-Function/actions/workflows/ci.yml/badge.svg)](https://github.com/wongsarat7006-lang/Activation-Function/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 เว็บไซต์สำหรับฝึก (train) Neural Network จริง เพื่อเปรียบเทียบ **Activation Function**
 และ **Learning Rate** สำหรับงาน **Multiclass Classification** พร้อม Dashboard แสดงผล
 Accuracy, Loss, กราฟการเรียนรู้, Confusion Matrix และคำแนะนำค่าพารามิเตอร์ที่เหมาะสม

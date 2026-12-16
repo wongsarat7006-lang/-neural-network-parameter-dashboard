@@ -76,12 +76,22 @@ def _prepare_dataframe(df: pd.DataFrame, label_column: str, id_column: Optional[
 
     X = feature_df.to_numpy(dtype=np.float32)
 
-    X_train, X_rest, y_train, y_rest = train_test_split(
-        X, y, test_size=0.30, random_state=42, stratify=y
-    )
-    X_val, X_test, y_val, y_test = train_test_split(
-        X_rest, y_rest, test_size=0.50, random_state=42, stratify=y_rest
-    )
+    try:
+        X_train, X_rest, y_train, y_rest = train_test_split(
+            X, y, test_size=0.30, random_state=42, stratify=y
+        )
+        X_val, X_test, y_val, y_test = train_test_split(
+            X_rest, y_rest, test_size=0.50, random_state=42, stratify=y_rest
+        )
+    except ValueError:
+        raise HTTPException(
+            status_code=422,
+            detail=(
+                "ไม่สามารถแบ่งข้อมูลเป็น Train/Validation/Test แบบ stratified ได้ "
+                "เพราะมีบางคลาสในคอลัมน์ label ที่มีจำนวนตัวอย่างน้อยเกินไป "
+                "(แต่ละคลาสควรมีอย่างน้อย 4 ตัวอย่างขึ้นไป) กรุณาตรวจสอบคอลัมน์ label หรือเพิ่มข้อมูล"
+            ),
+        )
 
     dataset_id = str(uuid.uuid4())
     distribution = df[label_column].astype(str).value_counts().to_dict()
